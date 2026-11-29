@@ -268,7 +268,7 @@ std::map<uint32_t,std::vector<patchfinder::patch>> ra1nsn0w::launchDevice(iOSDev
             wtfpayload = img1tool::createIMG1FromPayloadWithPwnage2(wtfpayload);
 #else
             info("Not patching WTF. SIGNATURE CHECKS ARE STILL IN PLACE!!!");
-            wtfpayload = {wtfBuf,wtfBuf+wtfBufSize};
+            wtfpayload = tihmstar::Mem{(const char*)wtfBuf,wtfBufSize};
 #endif
         }
         info("Sending WTF...");
